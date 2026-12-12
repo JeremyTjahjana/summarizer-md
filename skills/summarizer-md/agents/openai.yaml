@@ -1,0 +1,6 @@
+interface:
+  display_name: "Summarizer MD"
+  short_description: "Ringkas PDF dan PPT menjadi catatan MD dan PDF"
+  icon_small: "./assets/logo.svg"
+  brand_color: "#21648E"
+  default_prompt: "Gunakan $summarizer-md untuk merangkum materi ini menjadi catatan belajar Markdown dan PDF."
