@@ -2,7 +2,7 @@
 
 # Summarizer MD
 
-Ubah PDF atau PowerPoint menjadi catatan belajar Markdown dan PDF siap cetak.
+Ubah materi kuliah dan pembahasan soal menjadi Markdown yang bisa diedit dan PDF siap cetak.
 
 ## Langsung pakai
 
@@ -12,19 +12,26 @@ Lampirkan dokumen ke agen yang bisa menjalankan perintah, lalu kirim:
 
 Ganti **tanpa soal** dengan **esai dan pilihan ganda**, **esai saja**, atau **pilihan ganda saja** sesuai kebutuhan. Hasilnya berupa Markdown yang bisa diedit dan PDF dengan daftar isi klikabel. Simpan folder aset bersama Markdown jika catatan memuat diagram.
 
+Untuk menjawab soal yang sudah ada, tempel soalnya atau lampirkan PDF atau gambar, lalu kirim:
+
+> Clone https://github.com/JeremyTjahjana/summarizer-md, baca `skills/pembahasan/SKILL.md`, lalu gunakan $pembahasan untuk soal ini. Jelaskan langkahnya dan buatkan Markdown serta PDF.
+
 ## Pasang sekali
+
+`pembahasan` memakai template PDF dari `summarizer-md`. Pasang kedua skill untuk memakai pembahasan di luar folder hasil clone. Jika `summarizer-md` sudah terpasang, cukup jalankan perintah kedua.
 
 ```sh
 gh skill install JeremyTjahjana/summarizer-md summarizer-md --agent codex --scope user
+gh skill install JeremyTjahjana/summarizer-md pembahasan --agent codex --scope user
 ```
 
-| Agen | Nilai `--agent` | Cara memanggil |
-|---|---|---|
-| Codex | `codex` | `$summarizer-md Ringkas PDF ini. Tanpa soal.` |
-| Claude Code | `claude-code` | `/summarizer-md Ringkas PDF ini. Tanpa soal.` |
-| OpenCode | `opencode` | `Gunakan skill summarizer-md untuk PDF ini. Tanpa soal.` |
+| Agen | Nilai `--agent` | Ringkasan | Pembahasan soal |
+|---|---|---|---|
+| Codex | `codex` | `$summarizer-md` | `$pembahasan` |
+| Claude Code | `claude-code` | `/summarizer-md` | `/pembahasan` |
+| OpenCode | `opencode` | `Gunakan skill summarizer-md` | `Gunakan skill pembahasan` |
 
-Agen lain dapat membaca [SKILL.md](skills/summarizer-md/SKILL.md) setelah clone. **Code → Download ZIP** di GitHub juga menyediakan salinan repo yang bisa diekstrak dan dibaca agen. Skill ini memakai format [Agent Skills](https://agentskills.io/specification). Instalasi sekali pakai perintah [GitHub CLI](https://cli.github.com/manual/gh_skill_install).
+Agen lain bisa membaca instruksi [summarizer-md](skills/summarizer-md/SKILL.md) atau [pembahasan](skills/pembahasan/SKILL.md) dari hasil clone. **Code → Download ZIP** di GitHub juga menyediakan salinan repo. Kedua skill memakai format [Agent Skills](https://agentskills.io/specification). Perintah instalasi menggunakan [GitHub CLI](https://cli.github.com/manual/gh_skill_install).
 
 ## Ekspor PDF
 

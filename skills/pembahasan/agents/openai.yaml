@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pembahasan"
+  short_description: "Jawab soal langkah demi langkah dalam Markdown dan PDF"
+  default_prompt: "Gunakan $pembahasan untuk menjawab soal ini langkah demi langkah dan buatkan Markdown serta PDF."
