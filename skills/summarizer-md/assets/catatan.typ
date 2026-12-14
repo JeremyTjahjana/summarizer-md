@@ -6,7 +6,10 @@
 
 #set document(title: paper-title)
 #set text(font: "New Computer Modern", size: 12pt, lang: "$lang$")
-#set par(justify: true, leading: 0.65em, spacing: 0.75em)
+#set par(justify: true, leading: 0.75em, spacing: 0.9em)
+#set list(spacing: 0.85em)
+#set enum(spacing: 0.85em)
+#show math.equation.where(block: true): set block(above: 0.95em, below: 0.95em)
 #set raw(lang: none)
 #show raw: set text(font: "DejaVu Sans Mono", size: 0.86em)
 #show raw.where(block: true): set block(fill: luma(246), inset: 5pt, width: 100%)
