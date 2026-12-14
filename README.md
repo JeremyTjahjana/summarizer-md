@@ -13,8 +13,6 @@
 [![Python 3](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Codex_%7C_OpenCode-16a34a?style=flat-square)](#download-skill)
 
-`agent-skill` · `summarizer` · `markdown` · `pdf` · `typst` · `study-notes` · `antigravity` · `claude-code` · `codex` · `opencode`
-
 </div>
 
 ---
