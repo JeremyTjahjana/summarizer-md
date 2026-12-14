@@ -37,15 +37,24 @@ Untuk ringkasan umum baru, tanyakan pilihan latihan tambahan jika pengguna belum
 
 Jumlah halaman bukan batasan. Jangan memadatkan atau mendempetkan isi demi menghemat halaman; pertahankan jumlah kata yang ringkas-jelas, tetapi beri ruang bernapas yang lega agar nyaman dibaca.
 
-- **Pisahkan perhitungan ke blok tengah (`$$...$$`):** jangan menulis substitusi, pecahan, akar, atau rantai persamaan sebaris dengan kalimat penjelasan. Tulis kalimat pengantar atau label langkah secara singkat, lalu letakkan perhitungannya di baris tersendiri menggunakan `$$...$$` (rata tengah) dengan baris kosong sebelum dan sesudahnya. Gunakan `$...$` hanya untuk simbol pendek, variabel tunggal, atau notasi ringkas (misalnya $n$, $W = 50\text{ kg}$, $O(n \lg n)$).
+- **Pisahkan perhitungan ke blok tengah (`$$...$$`) dengan perataan `aligned`:** jangan menulis substitusi, pecahan, akar, atau rantai persamaan sebaris dengan kalimat penjelasan. Tulis kalimat pengantar singkat (1–2 kalimat), lalu letakkan perhitungan di baris tersendiri menggunakan `$$...$$` (rata tengah) dengan baris kosong sebelum dan sesudahnya. Untuk perhitungan atau penurunan lebih dari satu langkah, gunakan lingkungan `\begin{aligned}...\end{aligned}` dengan penanda `&=` agar semua tanda `=` sejajar rapi ke bawah. Jika ada beberapa tahap hitungan, pisahkan tiap blok rumus dengan satu kalimat penghubung singkat. Gunakan `$...$` hanya untuk simbol pendek, variabel tunggal, atau notasi ringkas (misalnya $n$, $W = 50\text{ kg}$, $P(W \mid R)$).
 - **Pecah urutan panjang dan penelusuran (*trace*):** jangan menggabungkan daftar berperingkat (seperti urutan laju pertumbuhan fungsi) atau alur *backtrack* dengan banyak panah dalam satu paragraf panjang. Gunakan daftar bernomor satu item per baris, tabel, atau blok langkah bertingkat.
-- **Sajikan data contoh secara terstruktur:** jika contoh memuat beberapa item beserta atributnya (misalnya bobot, nilai, rasio, atau koordinat), tampilkan dalam tabel Markdown atau daftar poin terpisah, lalu jabarkan tiap skenario penyelesaian pada poin atau subbagian tersendiri dengan hitungannya di blok `$$...$$`.
-- **Satu gagasan per blok:** beri baris kosong di antara paragraf, daftar, tabel, kutipan, dan blok rumus. Untuk langkah pembahasan, pakai pola label → blok rumus tengah → simpulan singkat, misalnya:
+- **Sajikan data contoh dan kontribusi multi-kasus secara terstruktur:** jika contoh memuat beberapa item beserta atributnya (misalnya bobot, nilai, rasio, atau tabel peluang/kontribusi tiap kasus beserta baris **Total**), tampilkan dalam tabel Markdown atau daftar poin terpisah, lalu jabarkan perhitungannya di blok `$$...$$` rata tengah.
+- **Satu gagasan per blok:** beri baris kosong di antara paragraf, daftar, tabel, kutipan, dan blok rumus. Gunakan pola pengantar singkat → blok `aligned` rata tengah → kalimat penghubung / hasil akhir, misalnya:
 
 ```markdown
-1. **Sisi kiri $S_1 = \{P_1, P_2\}$**
+**Rumus dan langkah.** Gunakan hukum probabilitas total untuk dua status sprinkler.
 
-   $$d_1 = \sqrt{(3 - 1)^2 + (5 - 2)^2} = \sqrt{4 + 9} = \sqrt{13} \approx 3{,}61$$
+$$
+\begin{aligned}
+P(W \mid R) &= \sum_s P(W \mid R, s) P(s \mid R) \\
+            &= P(W \mid R, S) P(S) + P(W \mid R, \neg S) P(\neg S) \\
+            &= (0{,}95)(0{,}20) + (0{,}90)(0{,}80) \\
+            &= 0{,}19 + 0{,}72 = 0{,}91.
+\end{aligned}
+$$
+
+**Hasil dan interpretasi.** Saat hujan, peluang rumput basah adalah **91%**.
 ```
 
 - **Jarak baris PDF:** template `assets/catatan.typ` menggunakan `leading: 0.75em` (0,1em lebih lebar) dengan jarak antarparagraf, antaritem daftar, dan blok rumus yang proporsional agar baris dan rumus tidak saling menempel.

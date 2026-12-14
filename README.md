@@ -4,6 +4,14 @@
 
 Ubah materi kuliah dan pembahasan soal menjadi Markdown yang bisa diedit dan PDF siap cetak.
 
+## Contoh tampilan
+
+Hasil ekspor PDF menggunakan template Typst dengan daftar isi klikabel, tabel terstruktur, jarak baris yang lega, serta penurunan rumus bertingkat rata tengah (`aligned`):
+
+| Daftar isi & struktur bab | Penurunan rumus bertingkat | Tabel kontribusi & inferensi |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/preview-1-daftar-isi.png" alt="Contoh halaman 1: judul, daftar isi, dan tabel peluang" width="280"> | <img src="docs/screenshots/preview-2-rumus-langkah.png" alt="Contoh halaman 2: penurunan rumus bertingkat rata tengah" width="280"> | <img src="docs/screenshots/preview-3-tabel-inferensi.png" alt="Contoh halaman 4: tabel kontribusi dan perhitungan Bayes" width="280"> |
+
 ## Langsung pakai
 
 Lampirkan dokumen ke agen yang bisa menjalankan perintah, lalu kirim:

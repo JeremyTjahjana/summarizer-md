@@ -15,9 +15,10 @@ Jelaskan jawaban dengan bahasa Indonesia yang ramah dan langsung, kecuali penggu
 
 ## Tulis jawaban
 
-- **Hitungan.** Urutkan **Diketahui**, **Ditanya**, **Langkah**, lalu **Jawaban**. Jelaskan mengapa rumus dipilih, substitusikan data, dan tunjukkan hasil antara pada tiap perubahan penting. Periksa angka, pembagi, dan satuan. Bulatkan di akhir dan beri arti hasil bila membantu.
-- **Konsep.** Beri jawaban inti, lalu jelaskan alasan atau hubungan sebab-akibatnya dalam beberapa langkah pendek. Pakai contoh hanya jika memperjelas alasan.
+- **Hitungan.** Urutkan **Diketahui**, **Ditanya**, **Rumus dan langkah** (atau **Langkah**), lalu **Hasil dan interpretasi** (atau **Jawaban**). Jelaskan mengapa rumus dipilih dalam 1–2 kalimat singkat, lalu letakkan setiap substitusi, pecahan, dan hasil antara di blok LaTeX `$$...$$` tersendiri (rata tengah)—gunakan `\begin{aligned}...\end{aligned}` dengan `&=` agar semua tanda `=` sejajar rapi ke bawah. Pisahkan blok rumus yang berbeda dengan kalimat penghubung singkat; jangan memadatkan rangkaian hitungan dalam satu baris teks. Untuk banyak kasus atau kombinasi, rangkum kontribusinya dalam tabel Markdown dengan baris **Total**. Periksa angka, pembagi, dan satuan. Bulatkan di akhir dan beri arti hasil dengan angka akhir dicetak tebal.
+- **Konsep.** Beri jawaban inti, lalu jelaskan alasan atau hubungan sebab-akibatnya dalam beberapa langkah pendek atau daftar bernomor yang lega. Pakai contoh hanya jika memperjelas alasan.
 - **Pilihan ganda.** Sebutkan huruf dan isi opsi yang benar, lalu jelaskan alasan. Jika soal meminta alasan untuk opsi lain atau ada pengecoh yang penting, jelaskan secara singkat.
+- **Tata letak lega.** Jumlah halaman bukan batasan—jangan mendempetkan langkah atau rumus demi menghemat halaman. Gunakan `$...$` hanya untuk simbol atau notasi pendek sebaris, dan `$$...$$` dengan baris kosong sebelum dan sesudahnya untuk setiap perhitungan.
 - Gunakan tabel atau diagram bila bisa mempermudah pembaca mengikuti pembahasan. Simpan SVG di folder aset di samping Markdown dan gunakan tautan relatif serta teks alternatif.
 
 ## Buat Markdown dan PDF
