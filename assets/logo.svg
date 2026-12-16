@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Summarizer MD</title>
+  <rect x="1.5" y="1.5" width="93" height="93" rx="23" fill="#fff" stroke="#d5e6f3" stroke-width="3"/>
+  <path d="M28 27a5 5 0 0 1 5-5h31l12 12v39a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5Z" fill="#a9cde9"/>
+  <path d="M21 21a5 5 0 0 1 5-5h32l14 14v39a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5Z" fill="#e6f2fc" stroke="#154568" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M58 16v10a4 4 0 0 0 4 4h10" fill="#a9cde9" stroke="#154568" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M33 38h27M33 49h27M33 60h16" fill="none" stroke="#21648e" stroke-width="4.3" stroke-linecap="round"/>
+</svg>

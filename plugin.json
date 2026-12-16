@@ -1,0 +1,12 @@
+{
+  "name": "summarizer-md",
+  "description": "Academic Study Suite: ubah materi kuliah (hitungan/CS maupun hafalan/Biologi), lembar soal, dan paper ilmiah menjadi catatan Markdown, cheatsheet multi-kolom, paket tryout ujian, dan PDF siap cetak.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/summarizer-md rangkum PDF kuliah terlampir menjadi catatan belajar dan PDF",
+    "/cheatsheet buatkan lembar ringkasan padat 2 halaman A4 (2 kolom) dari materi ini",
+    "/pembahasan bahas seluruh soal terlampir langkah demi langkah menjadi Markdown dan PDF",
+    "/tryout buatkan paket simulasi ujian (PDF Soal + PDF Pembahasan terpisah) dari materi ini",
+    "/bedah-paper bedah paper ilmiah terlampir secara kritis lengkap dengan tabel hasil dan BibTeX"
+  ]
+}

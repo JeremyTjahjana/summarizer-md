@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bedah Paper"
+  short_description: "Review kritis jurnal/paper ilmiah menjadi Markdown & PDF lengkap dengan BibTeX"
+  default_prompt: "Gunakan $bedah-paper untuk membedah paper terlampir secara kritis menjadi Markdown dan PDF."

@@ -4,11 +4,11 @@
 
 # Summarizer MD
 
-**Agent Skill untuk mengubah materi kuliah dan lembar soal menjadi catatan Markdown & PDF siap cetak.**
+**Academic Agent Skill Suite untuk mengubah materi kuliah, lembar soal, dan paper ilmiah menjadi Markdown & PDF siap cetak.**
 
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-6366f1?style=flat-square)](https://agentskills.io/specification)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-5_Skills_Suite-6366f1?style=flat-square)](https://agentskills.io/specification)
 [![Output: Markdown](https://img.shields.io/badge/Markdown-GFM-0f172a?style=flat-square&logo=markdown&logoColor=white)](#struktur-file-hasil)
-[![Output: PDF](https://img.shields.io/badge/PDF-Typst-dc2626?style=flat-square&logo=adobeacrobatreader&logoColor=white)](#ekspor-ulang-pdf-secara-manual)
+[![Output: PDF](https://img.shields.io/badge/PDF-Typst_(3_Templates)-dc2626?style=flat-square&logo=adobeacrobatreader&logoColor=white)](#template--tema-pdf)
 [![Pandoc](https://img.shields.io/badge/Pandoc-Required-2563eb?style=flat-square)](https://pandoc.org/installing.html)
 [![Python 3](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Agents](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Codex_%7C_OpenCode-16a34a?style=flat-square)](#download-skill)
@@ -17,24 +17,27 @@
 
 ---
 
-Repositori ini berisi **Agent Skill** (format [Agent Skills](https://agentskills.io/specification)) yang dirancang untuk dipasang ke AI coding agent seperti **Antigravity**, **Claude Code**, **Codex**, dan **OpenCode**. Setelah skill diunduh, agen dapat langsung merangkum materi kuliah (PDF, handout scan, PowerPoint) atau membahas soal menjadi file **Markdown** yang rapi dan **PDF siap cetak** dengan daftar isi klikabel.
+Repositori ini berisi paket **Agent Skill** akademik (format [Agent Skills](https://agentskills.io/specification) sekaligus bundel **Antigravity Plugin**) untuk **Antigravity**, **Claude Code**, **Codex**, dan **OpenCode**. Setiap skill menyesuaikan gaya penulisan secara otomatis antara mata kuliah **Hitungan & Algoritma** (Ilmu Komputer, Matematika, Fisika, Teknik) dan **Hafalan & Mekanisme** (Biologi, Kedokteran, Farmasi, Hukum, Sosial), lalu merendernya menjadi **Markdown** yang mudah diedit dan **PDF siap cetak**.
 
 ## Contoh Tampilan
 
-Hasil ekspor PDF menggunakan template Typst dengan daftar isi klikabel, tabel terstruktur, jarak baris yang lega, serta penurunan rumus bertingkat rata tengah (`aligned`):
+Hasil ekspor PDF menggunakan template Typst dengan daftar isi klikabel, kotak *callout* beraksen, tabel terstruktur, jarak baris yang lega, serta penurunan rumus bertingkat rata tengah (`aligned`):
 
 | Daftar isi & struktur bab | Penurunan rumus bertingkat | Tabel kontribusi & inferensi |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/preview-1-daftar-isi.png" alt="Contoh halaman 1: judul, daftar isi, dan tabel peluang" width="280"> | <img src="docs/screenshots/preview-2-rumus-langkah.png" alt="Contoh halaman 2: penurunan rumus bertingkat rata tengah" width="280"> | <img src="docs/screenshots/preview-3-tabel-inferensi.png" alt="Contoh halaman 4: tabel kontribusi dan perhitungan Bayes" width="280"> |
 
-## Skill yang Tersedia
+## Skill & Commands yang Tersedia
 
-| Skill | Fungsi | File Instruksi |
-| :--- | :--- | :--- |
-| **`summarizer-md`** | Merangkum PDF, handout scan, atau PowerPoint menjadi catatan belajar terstruktur (Markdown + PDF) beserta diagram SVG jika diperlukan. | [`skills/summarizer-md/SKILL.md`](skills/summarizer-md/SKILL.md) |
-| **`pembahasan`** | Menjawab dan membahas soal hitungan, konsep, atau pilihan ganda secara bertahap menjadi Markdown + PDF. | [`skills/pembahasan/SKILL.md`](skills/pembahasan/SKILL.md) |
+| Skill | Command (`/`) | Fungsi Utama | Template PDF |
+| :--- | :--- | :--- | :--- |
+| **[`summarizer-md`](skills/summarizer-md/SKILL.md)** | `/summarizer-md` | Merangkum PDF/PPTX kuliah menjadi buku catatan belajar lengkap (adaptif gaya **Hitungan/CS** vs **Hafalan/Biologi**) beserta diagram SVG. | `catatan` |
+| **[`pembahasan`](skills/pembahasan/SKILL.md)** | `/pembahasan` | Membahas lembar soal hitungan, konsep, atau pilihan ganda langkah demi langkah secara runtut. | `catatan` |
+| **[`cheatsheet`](skills/cheatsheet/SKILL.md)** | `/cheatsheet` | Membuat lembar contekan resmi ujian (*open-sheet*) **2 halaman A4 landscape (4 kolom, tema netral `monochrome`)** berfokus pada inti materi tiap bab, kepanjangan singkatan, & contoh hitungan. | `cheatsheet` |
+| **[`tryout`](skills/tryout/SKILL.md)** | `/tryout` | Membuat paket simulasi ujian utuh: menghasilkan **2 PDF terpisah** (`Tryout-Soal.pdf` bersih + `Tryout-Pembahasan.pdf` lengkap dengan rubrik poin). | `ujian` & `catatan` |
+| **[`bedah-paper`](skills/bedah-paper/SKILL.md)** | `/bedah-paper` | Membedah kritis jurnal/paper ilmiah atau matriks literatur skripsi (*Research Gap, Metodologi, Tabel Hasil, Limitasi, Ide Riset, BibTeX*). | `catatan` |
 
-> **Catatan:** Skill `pembahasan` menggunakan template PDF milik `summarizer-md`. Unduh **kedua skill** agar `pembahasan` dapat mengekspor PDF dari folder mana saja.
+> **Catatan:** Seluruh skill berbagi skrip ekspor & template PDF milik `summarizer-md`. Selalu sertakan **`summarizer-md`** saat mengunduh skill lainnya.
 
 ---
 
@@ -42,45 +45,50 @@ Hasil ekspor PDF menggunakan template Typst dengan daftar isi klikabel, tabel te
 
 ### Cara 1: Via GitHub CLI (Direkomendasikan)
 
-Membutuhkan [GitHub CLI (`gh`)](https://cli.github.com/manual/gh_skill_install) yang mendukung perintah `gh skill install`. Gunakan `--scope user` untuk mengunduh skill secara global (aktif di semua folder) atau `--scope project` untuk proyek saat ini saja.
+Membutuhkan [GitHub CLI (`gh`)](https://cli.github.com/manual/gh_skill_install). Gunakan `--scope user` untuk memasang secara global di semua folder (atau `--scope project` untuk proyek aktif saja). Anda bisa memasang kelima skill sekaligus atau memilih yang dibutuhkan:
 
 #### Antigravity
 ```sh
-gh skill install JeremyTjahjana/summarizer-md summarizer-md --agent antigravity --scope user
-gh skill install JeremyTjahjana/summarizer-md pembahasan --agent antigravity --scope user
+for s in summarizer-md pembahasan cheatsheet tryout bedah-paper; do
+  gh skill install JeremyTjahjana/summarizer-md "$s" --agent antigravity --scope user
+done
 ```
-*(Untuk Antigravity CLI atau 2.0, ganti `--agent antigravity` dengan `antigravity-cli` atau `antigravity2.0` bila diperlukan.)*
+*(Untuk Antigravity CLI atau 2.0, ganti `--agent antigravity` dengan `antigravity-cli` atau `antigravity2.0`. Repo ini juga memuat `plugin.json` sehingga bisa langsung dipasang sebagai satu bundel plugin di `~/.gemini/config/plugins/summarizer-md`.)*
 
 #### Claude Code
 ```sh
-gh skill install JeremyTjahjana/summarizer-md summarizer-md --agent claude-code --scope user
-gh skill install JeremyTjahjana/summarizer-md pembahasan --agent claude-code --scope user
+for s in summarizer-md pembahasan cheatsheet tryout bedah-paper; do
+  gh skill install JeremyTjahjana/summarizer-md "$s" --agent claude-code --scope user
+done
 ```
 
 #### Codex
 ```sh
-gh skill install JeremyTjahjana/summarizer-md summarizer-md --agent codex --scope user
-gh skill install JeremyTjahjana/summarizer-md pembahasan --agent codex --scope user
+for s in summarizer-md pembahasan cheatsheet tryout bedah-paper; do
+  gh skill install JeremyTjahjana/summarizer-md "$s" --agent codex --scope user
+done
 ```
 
 #### OpenCode
 ```sh
-gh skill install JeremyTjahjana/summarizer-md summarizer-md --agent opencode --scope user
-gh skill install JeremyTjahjana/summarizer-md pembahasan --agent opencode --scope user
+for s in summarizer-md pembahasan cheatsheet tryout bedah-paper; do
+  gh skill install JeremyTjahjana/summarizer-md "$s" --agent opencode --scope user
+done
 ```
 
 ### Cara 2: Download Manual (Tanpa `gh` CLI)
 
-Clone repositori ini (atau unduh lewat **Code → Download ZIP** di GitHub), lalu salin kedua folder skill ke direktori skill agen Anda:
+Clone repositori ini (atau unduh lewat **Code → Download ZIP** di GitHub), lalu salin folder skill ke direktori skill agen Anda:
 
 ```sh
 git clone https://github.com/JeremyTjahjana/summarizer-md.git
 mkdir -p ~/.agents/skills
-cp -r summarizer-md/skills/summarizer-md summarizer-md/skills/pembahasan ~/.agents/skills/
+cp -r summarizer-md/skills/* ~/.agents/skills/
 ```
 
 Sesuaikan folder tujuan dengan agen yang dipakai:
-- **Antigravity / standar Agent Skills**: `~/.agents/skills/` (global) atau `.agents/skills/` (per proyek)
+- **Antigravity (Skills)**: `~/.agents/skills/` (global) atau `.agents/skills/` (per proyek)
+- **Antigravity (Plugin Bundle)**: `cp -r summarizer-md ~/.gemini/config/plugins/summarizer-md`
 - **Claude Code**: `~/.claude/skills/`
 - **Codex**: `~/.codex/skills/`
 
@@ -88,61 +96,72 @@ Sesuaikan folder tujuan dengan agen yang dipakai:
 
 ## Cara Pakai & Daftar Commands
 
-### Ringkasan Perintah per Agen
+### Ringkasan Pemanggilan per Agen
 
-| Agen | Nilai `--agent` | Command Ringkasan | Command Pembahasan Soal |
-| :--- | :--- | :--- | :--- |
-| **Antigravity** | `antigravity` | `/summarizer-md` | `/pembahasan` |
-| **Claude Code** | `claude-code` | `/summarizer-md` | `/pembahasan` |
-| **Codex** | `codex` | `$summarizer-md` | `$pembahasan` |
-| **OpenCode** | `opencode` | `Gunakan skill summarizer-md` | `Gunakan skill pembahasan` |
+| Agen | Nilai `--agent` | Cara Panggil Skill |
+| :--- | :--- | :--- |
+| **Antigravity** | `antigravity` | `/summarizer-md`, `/pembahasan`, `/cheatsheet`, `/tryout`, `/bedah-paper` |
+| **Claude Code** | `claude-code` | `/summarizer-md`, `/pembahasan`, `/cheatsheet`, `/tryout`, `/bedah-paper` |
+| **Codex** | `codex` | `$summarizer-md`, `$pembahasan`, `$cheatsheet`, `$tryout`, `$bedah-paper` |
+| **OpenCode** | `opencode` | `Gunakan skill <nama-skill>` |
 
-### 1. Merangkum Materi (`summarizer-md`)
+### Contoh Penggunaan Tiap Command
 
-Lampirkan PDF, scan handout, atau PowerPoint ke chat agen, lalu panggil skill sesuai prefix agen Anda (`/` untuk Antigravity & Claude Code, `$` untuk Codex):
+1. **Merangkum Materi Kuliah (`/summarizer-md`)** — otomatis menyesuaikan gaya mata kuliah (**Campuran** *(rekomendasi)*, **Hitungan & Algoritma**, atau **Hafalan & Biologi**) dan tingkat kedalaman (**Ringkas**, **Detailed**, atau **In-Depth**):
+   ```text
+   /summarizer-md rangkum PDF kuliah terlampir menjadi catatan belajar dan PDF. Tanpa soal.
+   ```
+   *(Opsi latihan yang tersedia: `Tanpa soal`, `Esai saja`, `Pilihan ganda saja`, atau `Esai dan pilihan ganda`.)*
 
-```text
-/summarizer-md rangkum PDF terlampir menjadi catatan belajar dan PDF. Tanpa soal.
-```
+2. **Membuat Cheatsheet Ujian 2 Halaman 4 Kolom (`/cheatsheet`)**:
+   ```text
+   /cheatsheet buatkan lembar contekan ujian 2 halaman A4 landscape (4 kolom) dari materi terlampir.
+   ```
 
-**Opsi latihan soal yang bisa ditambahkan di prompt:**
+3. **Membahas Lembar Soal (`/pembahasan`)**:
+   ```text
+   /pembahasan bahas semua soal di PDF ini langkah demi langkah menjadi Markdown dan PDF.
+   ```
 
-| Opsi Prompt | Hasil di Catatan |
-| :--- | :--- |
-| `Tanpa soal` | Hanya rangkuman materi + contoh pembahasan dari sumber (tanpa bab latihan soal). |
-| `Esai dan pilihan ganda` | Rangkuman materi + latihan soal esai dan pilihan ganda beserta kunci jawaban. |
-| `Esai saja` | Rangkuman materi + latihan soal esai beserta pembahasan. |
-| `Pilihan ganda saja` | Rangkuman materi + latihan soal pilihan ganda beserta kunci jawaban. |
+4. **Membuat Paket Simulasi Ujian (`/tryout`)**:
+   ```text
+   /tryout buatkan simulasi UAS 100 menit (10 PG + 4 Esai) dari materi ini beserta PDF pembahasan & rubriknya.
+   ```
 
-### 2. Membahas Soal (`pembahasan`)
-
-Tempel teks soal atau lampirkan PDF/gambar lembar soal, lalu kirim:
-
-```text
-/pembahasan bahas semua soal terlampir langkah demi langkah, buatkan Markdown dan PDF.
-```
+5. **Membedah Jurnal / Paper Ilmiah (`/bedah-paper`)**:
+   ```text
+   /bedah-paper bedah paper terlampir secara kritis lengkap dengan diagram alur metode, tabel hasil, dan BibTeX.
+   ```
 
 ### Struktur File Hasil
 
-- **`<nama-catatan>.md`** — File Markdown yang bisa Anda edit kapan saja.
-- **`<nama-catatan>.pdf`** — PDF siap cetak dengan tata letak rapi dan daftar isi klikabel.
-- **`<nama-catatan>-assets/`** — Folder diagram SVG (muncul jika catatan memuat ilustrasi). **Simpan folder ini sejajar dengan file `.md`** agar gambar tetap tampil saat diekspor ulang.
+- **`<nama-catatan>.md`** — File Markdown bersih (tanpa gangguan nomor halaman slide) yang siap diedit kapan saja.
+- **`<nama-catatan>.pdf`** — PDF siap cetak dengan tata letak sesuai template (`catatan`, `cheatsheet`, atau `ujian`).
+- **`<nama-catatan>-assets/`** — Folder diagram SVG (muncul jika dokumen memuat ilustrasi). **Simpan folder ini sejajar dengan file `.md`** agar gambar tetap tampil saat diekspor ulang.
 
 ---
 
-## Ekspor Ulang PDF secara Manual
+## Template & Tema PDF
 
-Skill akan mengekspor PDF secara otomatis. Jika Anda mengedit file `.md` secara manual dan ingin mencetak ulang PDF-nya, jalankan:
+Ekspor PDF dijalankan otomatis oleh skill, namun Anda juga dapat mengatur tampilan lewat YAML frontmatter di berkas `.md` atau bendera CLI saat mencetak ulang secara manual:
+
+| Template (`--template`) | Kegunaan | Opsi YAML Tambahan |
+| :--- | :--- | :--- |
+| `catatan` *(default)* | Buku catatan belajar, pembahasan soal, & review paper (1 kolom lega + Daftar Isi klikabel). | `running-title`, `year`, `author` |
+| `cheatsheet` | Lembar ringkasan ujian 4 kolom tanpa Daftar Isi (pas 2 halaman A4 landscape, bersih & lapang). | `columns: 4` *(default)*, `landscape: true` *(default)*, `theme: "monochrome"` *(default)* |
+| `ujian` | Lembar soal simulasi ujian dengan kotak identitas durasi, mata kuliah, & total poin. | `course`, `duration`, `total-points`, `exam-note` |
+
+**Pilihan Tema Warna (`theme` di YAML atau `--theme` di CLI):**
+- `classic-blue` *(default untuk `catatan` & `ujian`)* — aksen biru akademik klasik.
+- `emerald` — aksen hijau zamrud segar (cocok untuk Biologi/Sains Alam).
+- `monochrome` *(default untuk `cheatsheet`)* — hitam-putih kontras tinggi, netral ramah mata, hemat tinta & ramah fotokopi.
 
 ```sh
-# Dari folder hasil clone repo:
-python3 skills/summarizer-md/scripts/export_pdf.py "catatan.md"
-
-# Atau dari lokasi skill global (~/.agents/skills):
+# Cetak ulang Markdown secara manual (otomatis membaca template & theme dari YAML):
 python3 ~/.agents/skills/summarizer-md/scripts/export_pdf.py "catatan.md"
 
-# Menentukan nama/lokasi PDF output secara eksplisit:
-python3 ~/.agents/skills/summarizer-md/scripts/export_pdf.py "catatan.md" -o "hasil.pdf"
+# Override tema atau template lewat CLI (mis. versi fotokopi hitam-putih):
+python3 ~/.agents/skills/summarizer-md/scripts/export_pdf.py "catatan.md" --theme monochrome -o "catatan-bw.pdf"
 ```
 
 ---
@@ -151,11 +170,11 @@ python3 ~/.agents/skills/summarizer-md/scripts/export_pdf.py "catatan.md" -o "ha
 
 | Alat | Status | Kegunaan |
 | :--- | :--- | :--- |
-| [Python 3](https://www.python.org/downloads/) | Wajib | Menjalankan skrip `export_pdf.py`. |
+| [Python 3](https://www.python.org/downloads/) | Wajib | Menjalankan skrip `export_pdf.py` dan `ingest.py`. |
 | [Pandoc](https://pandoc.org/installing.html) | Wajib | Mengonversi Markdown + rumus LaTeX ke format Typst. |
-| [Typst CLI](https://github.com/typst/typst#installation) | Wajib | Merender template `catatan.typ` menjadi PDF. |
-| [Poppler](https://poppler.freedesktop.org/) | Opsional | Utilitas baca/render PDF (`pdftoppm`, `pdfinfo`) jika agen tidak punya pembaca PDF bawaan. |
-| [LibreOffice](https://www.libreoffice.org/download/) | Opsional | Konversi file PowerPoint (`.ppt`/`.pptx`) ke PDF sebelum dirangkum. |
+| [Typst CLI](https://github.com/typst/typst#installation) | Wajib | Merender template `.typ` menjadi PDF (termasuk *font fallback* simbol bawaan). |
+| [Poppler](https://poppler.freedesktop.org/) | Opsional | Utilitas inspeksi & verifikasi visual PDF (`pdfinfo`, `pdftotext`, `pdftoppm`). |
+| [LibreOffice](https://www.libreoffice.org/download/) | Opsional | Konversi otomatis `.ppt`/`.pptx`/`.docx` ke PDF melalui `ingest.py`. |
 | [GitHub CLI (`gh`)](https://cli.github.com/) | Opsional | Download skill cepat via `gh skill install`. |
 
 *(Jika salah satu alat belum terpasang, agen biasanya dapat membantu memasangnya selama lingkungan Anda mengizinkan.)*

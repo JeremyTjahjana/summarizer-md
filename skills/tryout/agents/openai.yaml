@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tryout Ujian"
+  short_description: "Buat paket simulasi ujian (PDF Soal + PDF Pembahasan & Rubrik terpisah)"
+  default_prompt: "Gunakan $tryout untuk membuat paket simulasi ujian dari materi ini lengkap dengan PDF Soal dan PDF Pembahasan terpisah."

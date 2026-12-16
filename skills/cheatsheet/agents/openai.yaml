@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cheatsheet"
+  short_description: "Buat cheatsheet padat 1-2 halaman A4 multi-kolom siap cetak"
+  default_prompt: "Gunakan $cheatsheet untuk membuat lembar ringkasan padat 2 halaman A4 (2 kolom) dari materi ini."
